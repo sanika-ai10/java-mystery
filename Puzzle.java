@@ -1,14 +1,14 @@
 /**
- * Abstract base class for every puzzle (abstraction).
- * Subclasses must override checkAnswer() - that is the polymorphic part.
- * All fields are private and exposed only through getters (encapsulation).
+- Abstract base class for every puzzle (abstraction).
+- Subclasses must override checkAnswer() - that is the polymorphic part.
+- All fields are private and exposed only through getters (encapsulation).
  */
 public abstract class Puzzle implements Hintable {
     private final String question;
     private final String answer;
     private final String[] acceptable;
     private final String hint;
-    private final int clueDigit;
+    private int clueDigit;   // removed 'final' so it can be randomized
     private int attemptsLeft;
     private boolean solved;
 
@@ -23,15 +23,15 @@ public abstract class Puzzle implements Hintable {
     }
 
     /**
-     * Each puzzle type validates and checks its own answer.
-     * @throws InvalidAnswerException if the input is malformed (no attempt used)
-     * @return true if the answer is correct
+- Each puzzle type validates and checks its own answer.
+- @throws InvalidAnswerException if the input is malformed (no attempt used)
+- @return true if the answer is correct
      */
     protected abstract boolean checkAnswer(String input) throws InvalidAnswerException;
 
     /**
-     * Template method shared by all puzzles: checks the answer and
-     * handles the attempt counter. Throws GameOverException at 0 attempts.
+- Template method shared by all puzzles: checks the answer and
+- handles the attempt counter. Throws GameOverException at 0 attempts.
      */
     public final boolean solve(String input) throws InvalidAnswerException, GameOverException {
         boolean correct = checkAnswer(input);   // may throw InvalidAnswerException first
@@ -71,6 +71,10 @@ public abstract class Puzzle implements Hintable {
 
     public int getClueDigit() {
         return clueDigit;
+    }
+
+    public void setClueDigit(int clueDigit) {
+        this.clueDigit = clueDigit;
     }
 
     public int getAttemptsLeft() {

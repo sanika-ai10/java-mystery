@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
- * A Room HAS puzzles (composition). Solving all puzzles reveals clue digits;
- * the digits in order form the 3-digit door lock.
+- A Room HAS puzzles (composition). Solving all puzzles reveals clue digits;
+- the digits in order form the 3-digit door lock.
  */
 public class Room {
     private final String name;
@@ -22,6 +23,14 @@ public class Room {
 
     public void addPuzzle(Puzzle p) {
         puzzles.add(p);
+    }
+
+    /** Assigns a random clue digit (0-9) to every puzzle in this room. */
+    public void randomizeCode() {
+        Random rand = new Random();
+        for (Puzzle p : puzzles) {
+            p.setClueDigit(rand.nextInt(10));
+        }
     }
 
     /** Door code = clue digits of the puzzles, in order. */
