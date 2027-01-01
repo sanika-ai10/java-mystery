@@ -10,7 +10,7 @@ public class GameEngine {
     private static final int PUZZLE_POINTS = 100;
     private static final int ATTEMPT_BONUS = 10;
     private static final int DOOR_POINTS = 50;
-    private static final String[] THEMES = {"study", "library", "vault"};
+    private static final String[] THEMES = {"study", "library", "vault", "server", "rooftop"};
 
     private enum Stage { INTRO, SPLASH, PUZZLE, DOOR, END }
 
