@@ -43,6 +43,7 @@ public class GameEngine {
         }
         player = new Player(clean.isEmpty() ? "Player" : clean);
         rooms = Levels.build();
+        for (Room r : rooms) r.randomizeCode();
         roomIndex = 0;
         puzzleIndex = 0;
         roomsCleared = 0;

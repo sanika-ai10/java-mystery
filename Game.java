@@ -16,6 +16,7 @@ public class Game {
 
     public void play() {
         rooms.addAll(Levels.build());
+        for (Room r : rooms) r.randomizeCode();
         scoreManager.load();
 
         System.out.println("=====================================");
