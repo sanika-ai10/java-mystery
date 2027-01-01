@@ -24,7 +24,7 @@ public class Levels {
         QuestionBank.fill(vault, 3, 3, new int[] {9, 4, 6});
         rooms.add(vault);
 
-        // Person 3: add your one line for levels 4 and 5 here.
+        MoreLevels.addTo(rooms);
 
         return rooms;
     }
